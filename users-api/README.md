@@ -8,7 +8,14 @@
 
 ### Pasos
 
-1. Levantar las bases de datos con Docker desde la raíz del repo:
+1. Copiar los archivos de entorno de ejemplo:
+
+   ```bash
+   cp .env.example .env
+   cp users-api/.env.example users-api/.env
+   ```
+
+2. Levantar las bases de datos con Docker desde la raíz del repo:
 
    ```bash
    docker compose up -d
@@ -16,14 +23,14 @@
 
    Esto arranca Postgres en el puerto `5432` y MongoDB en el `27017`, usando las variables del `.env` del root.
 
-2. Instalar las dependencias de la API:
+3. Instalar las dependencias de la API:
 
    ```bash
    cd users-api
    npm install
    ```
 
-3. Configurar el `.env` de la API (ya viene un ejemplo en `users-api/.env`). Lo importante es la variable `DB_ENGINE`, que decide qué motor usar:
+4. Revisar el `.env` de la API. Lo importante es la variable `DB_ENGINE`, que decide qué motor usar:
 
    ```
    DB_ENGINE=postgres   # o "mongo"
@@ -31,7 +38,7 @@
 
    Y, si vas a probar el endpoint de notificaciones, completar las credenciales de Twilio (sin ellas la app igual arranca, solo se desactiva ese endpoint).
 
-4. Arrancar la API contra el motor que quieras:
+5. Arrancar la API contra el motor que quieras:
 
    ```bash
    npm run start:pg      # arranca contra PostgreSQL
